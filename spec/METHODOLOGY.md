@@ -149,7 +149,7 @@ suspicious through [SECURITY.md](../SECURITY.md).
 | Submitted | In the catalog, not yet checked for its current digest. Not recommended for installation. |
 | Validated | Structure and static scan pass, with no high or critical findings. |
 | Verified | Validated, the canary sandbox passed, and a maintainer approved it. |
-| Revoked | Verification withdrawn. The reason is public and installs are refused. |
+| Revoked | Verification withdrawn. The reason is public, installs are refused, and `sigil list` flags existing ones. |
 
 Trust level and uplift verdict are separate on purpose. A capability can be verified safe and still do
 nothing, and the page will say so.

@@ -29,6 +29,7 @@ privileges. This document lists what we defend against, how, and where the defen
 | Permission understatement | Scan compares used hosts, commands and env vars with the manifest | Dynamic construction of hosts or commands at runtime. |
 | Content swapped after review | Verification bound to the payload digest; external sources pinned to a full commit SHA | None for installs through `sigil add`, which recomputes the digest. |
 | Tampered download | Per-file sha256 and digest recomputed before writing anything | — |
+| Capability found malicious after it was installed | Public revocation. `sigil list` checks each install against the registry it came from, shows the reason and exits 1 | Nothing runs on its own: someone, or CI, has to run `sigil list`. If the registry cannot be reached it says so and exits 0. The registry holds one entry per id, so once fixed content replaces a revoked one, the old install shows as outdated, not revoked. |
 | Install-time code execution | `sigil add` never runs scripts, hooks or package installs | Hooks run later by design; their exact commands are shown before install. |
 | Overfit or unfair tasks | Public tasks with fairness rules, validity checks, hidden verifiers, community challenges | Small suites; results are scoped to the suite and say so. |
 | Test tampering by the agent | Protected files hashed before and after and restored to their original bytes before the verifier runs, so edits cannot produce a pass; tampering is published per condition | — |

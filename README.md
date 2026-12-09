@@ -52,7 +52,7 @@ Then, in your own project:
 ```sh
 sigil add zod/zod-4 --dry-run        # what it would write, for the agents this project uses
 sigil add zod/zod-4                  # verify the hashes, show the plan, ask, install
-sigil list                           # what is installed, and anything edited since
+sigil list                           # what is installed, and anything edited or revoked since
 sigil scan ./skills --fail-on high   # scan your own skills; --sarif out.sarif for code scanning
 sigil mcp                            # serve the catalog to your agent over MCP
 ```
@@ -96,7 +96,7 @@ The full method, including what Sigil does not claim, is in [METHODOLOGY.md](spe
 | `submitted` | In the catalog, not yet validated for this exact digest. Read it before installing. |
 | `validated` | Structure and security checks pass for this digest. |
 | `verified` | Validated, a clean canary run in the sandbox, and approved by a maintainer. |
-| `revoked` | Verification withdrawn, with the reason published. `sigil add` refuses it. |
+| `revoked` | Verification withdrawn, with the reason published. `sigil add` refuses it, and `sigil list` flags it if it is already installed. |
 
 Uplift is reported separately: `proven`, `no-effect`, `inconclusive`, `harmful` or `untested`.
 Levels are computed from evidence, never declared.
